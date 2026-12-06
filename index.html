@@ -1,0 +1,150 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Закрыто</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=PT+Mono&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;overflow-x:hidden;color:#ddd;font-family:'PT Mono',monospace;background:radial-gradient(120% 70% at 12% 0,#4a0f5c,transparent 60%),radial-gradient(90% 60% at 100% 100%,#0b3a5a,transparent 60%),#050507 fixed}
+#n{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.14;mix-blend-mode:screen;pointer-events:none;z-index:9}
+.hidden{display:none!important}
+#ld{height:100vh;display:grid;place-items:center;text-align:center;padding:30px;font:500 16px Oswald;letter-spacing:3px;color:#8a8aa0}
+#contract{padding:20px 14px 50px}
+.paper{position:relative;max-width:440px;margin:0 auto;padding:28px 20px 22px;color:#1d1a14;transform:rotate(-.7deg);box-shadow:0 30px 60px #000c;
+background:radial-gradient(circle at 86% 9%,transparent 34px,#78461440 36px,#78461420 43px,transparent 45px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='700'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .018' numOctaves='4' seed='9'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.4'%3E%3CfeDistantLight azimuth='50' elevation='56'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),#e6dcc2;background-blend-mode:normal,multiply,normal;background-size:auto,cover,auto}
+.paper.out{animation:out .9s cubic-bezier(.6,-.2,.7,.4) forwards}
+@keyframes out{to{transform:translateY(-130vh) rotate(9deg);opacity:0}}
+h1{font:700 27px/1.05 Oswald;margin:0 0 4px;letter-spacing:1px}
+.sub{font-size:11px;opacity:.65;margin-bottom:14px;border-bottom:2px solid #1d1a14;padding-bottom:10px}
+.cls{position:absolute;right:14px;top:56px;border:3px solid #a01818;color:#a01818;font:700 15px Oswald;padding:1px 8px;transform:rotate(11deg);opacity:.7;letter-spacing:2px}
+p{font-size:13px;line-height:1.4;margin:8px 0}
+.row{display:flex;gap:12px;margin:15px 0;font-size:13px;line-height:1.35;cursor:pointer}
+.row input{display:none}
+.bx{flex:none;width:24px;height:24px;border:2px solid #2a261c;position:relative;margin-top:2px}
+.row input:checked+.bx::after{content:'✕';position:absolute;left:1px;top:-9px;font:400 34px/1 'Marck Script',cursive;color:#14246e;transform:rotate(-8deg);animation:ink .25s}
+@keyframes ink{from{opacity:0;transform:scale(1.8) rotate(-20deg)}}
+.row b{font:700 16px Oswald;letter-spacing:1px}
+.dt{display:flex;gap:10px;margin:8px 0 6px}
+.dt button{flex:1;font:700 21px Oswald;padding:12px 4px;background:none;border:2px dashed #2a261c88;color:#1d1a14}
+.dt button.on{border:3px solid #14246e;color:#14246e;border-radius:48% 52% 45% 55%/60% 45% 55% 40%;transform:rotate(-2deg)}
+.fine{font-size:10.5px;opacity:.7;margin-top:12px}
+#sig{max-height:0;overflow:hidden;transition:max-height .7s}#sig.open{max-height:320px}
+#sig .lb{font-size:11px;margin-top:14px}
+#cv{display:block;width:100%;height:120px;touch-action:none;border-bottom:2px solid #2a261c}
+.seal{display:block;width:100%;margin-top:12px;background:#8c1515;color:#f3dcd0;font:700 18px Oswald;letter-spacing:3px;border:0;padding:14px;border-radius:4px;box-shadow:0 3px 0 #4a0808,inset 0 0 14px #0007}
+.seal:disabled{opacity:.5}
+.clr{background:none;border:0;font:11px 'PT Mono';text-decoration:underline;color:#1d1a14;padding:8px 0}
+.stamp{position:absolute;left:50%;top:50%;margin:-30px 0 0 -110px;width:220px;text-align:center;border:5px solid #a01818;color:#a01818;font:700 38px Oswald;letter-spacing:4px;opacity:0;transform:rotate(-14deg);mix-blend-mode:multiply}
+.stamp.go{animation:st .35s cubic-bezier(.2,2,.4,1) forwards}
+@keyframes st{from{opacity:0;transform:scale(3.2) rotate(-14deg)}to{opacity:.9;transform:scale(1) rotate(-14deg)}}
+#pass{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;perspective:1000px;animation:in 1s}
+@keyframes in{from{opacity:0;transform:translateY(40px)}}
+.card{position:relative;width:min(84vw,330px);aspect-ratio:.63;border-radius:18px;padding:52px 22px 18px;display:flex;flex-direction:column;transition:transform .12s;
+background:repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 3px),repeating-linear-gradient(0deg,#0000000d 0 1px,#0000 1px 4px),linear-gradient(125deg,#767c83,#e6e9ec 22%,#9a9fa5 42%,#d9dde0 64%,#6f757c);
+box-shadow:0 30px 60px #000d,0 0 0 1px #0008,inset 0 2px 1px #fffc,inset 0 -3px 4px #0006}
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--x,30%) var(--y,15%),#fffe,transparent 48%)}
+.slot{position:absolute;top:16px;left:50%;width:70px;height:14px;margin-left:-35px;border-radius:8px;background:#0b0b0e;box-shadow:inset 0 3px 5px #000,0 1px 0 #fffa}
+.eg{color:#555a61;text-shadow:0 1px 0 #fffb,0 -1px 0 #000a}
+.hd{font:500 12px Oswald;letter-spacing:6px;text-align:center}
+.nick{font:700 40px/1.1 Oswald;margin:auto 0;text-align:center;word-break:break-all;letter-spacing:1px}
+.mt{text-align:center;font:500 17px Oswald;letter-spacing:3px}
+.bars{display:flex;justify-content:center;height:46px;margin:16px 0 8px;gap:2px}
+.bars i{display:block;background:#3d4249;box-shadow:1px 0 0 #fffa,-1px 0 0 #0008}
+.r2{display:flex;justify-content:space-between;font:500 14px Oswald;letter-spacing:2px}
+.led{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;justify-content:center}
+.led u{width:9px;height:9px;border-radius:50%;background:#d11;box-shadow:0 0 8px #f33;animation:bl 1.4s infinite}
+.led.ok u{background:#1d1;box-shadow:0 0 8px #3f3}
+@keyframes bl{50%{opacity:.3}}
+#ib{font:500 15px Oswald;letter-spacing:3px;color:#c9c9d8;background:#0c0c12cc;border:1px solid #ffffff30;padding:12px 22px}
+#pn2{max-width:330px;width:100%;border:1px solid #ffffff25;background:#0c0c12e0;padding:14px;font-size:13px;line-height:1.7}
+#pn2 b{color:#fff;font-family:Oswald;letter-spacing:1px}
+</style>
+<canvas id="n"></canvas>
+<div id="ld">ПРОВЕРКА ДОПУСКА…</div>
+
+<div id="contract" class="hidden"><div class="paper" id="paper">
+ <div class="cls">СЕКРЕТНО</div>
+ <h1>СОГЛАШЕНИЕ</h1>
+ <div class="sub">о безудержном веселье и неразглашении · форма №16/23</div>
+ <p>Я, нижеподписавшийся <b id="who"></b>, находясь в здравом уме (временно) и твёрдой памяти (до рассвета), обязуюсь:</p>
+ <label class="row"><input type="checkbox"><span class="bx"></span><div><b>1. ПИТЬ.</b> Много и красиво. Пустой бокал — нарушение. Сливаться с дистанции запрещено.</div></label>
+ <label class="row"><input type="checkbox"><span class="bx"></span><div><b>2. ВТЯГИВАТЬСЯ.</b> Участвую во всех активностях ночи. Угол и кислое лицо не принимаются.</div></label>
+ <label class="row"><input type="checkbox"><span class="bx"></span><div><b>3. СИЯТЬ.</b> Приношу позитив и энтузиазм. Скепсис остаётся в гардеробе.</div></label>
+ <label class="row"><input type="checkbox"><span class="bx"></span><div><b>4. СДАТЬ ТЕЛЕФОН.</b> На входе, до утра. Сегодня мы живём, а не снимаем.</div></label>
+ <p><b style="font:700 16px Oswald;letter-spacing:1px">ВЫБИРАЮ НОЧЬ:</b></p>
+ <div class="dt"><button data-d="16">16 ДЕК</button><button data-d="23">23 ДЕК</button></div>
+ <div class="fine">Подписывая, я понимаю: пути назад нет, анкета не редактируется.</div>
+ <div id="sig"><div class="lb">Подпись (пальцем):</div><canvas id="cv"></canvas>
+  <button class="clr hidden" id="clr">стереть</button>
+  <button class="seal hidden" id="go">СКРЕПИТЬ ПЕЧАТЬЮ</button></div>
+ <div class="stamp" id="stamp">ПРИНЯТО</div>
+</div></div>
+
+<div id="pass" class="hidden">
+ <div class="card" id="card"><div class="slot"></div>
+  <div class="hd eg">ДОПУСК · ACCESS</div>
+  <div class="nick eg" id="nick"></div>
+  <div class="mt eg" id="nt"></div>
+  <div class="bars" id="bars"></div>
+  <div class="r2 eg"><span id="pnum"></span><span id="pcode"></span></div>
+  <div class="led eg" id="led"><u></u><span id="clock"></span></div>
+ </div>
+ <button id="ib">🔒 ЗАСЕКРЕЧЕНО</button>
+ <div id="pn2" class="hidden"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),tg=window.Telegram?.WebApp||{};
+tg.ready?.();tg.expand?.();tg.disableVerticalSwipes?.();tg.setHeaderColor?.('#050507');tg.setBackgroundColor?.('#050507');
+// статический шум
+const nc=$('#n'),nx=nc.getContext('2d');nc.width=nc.height=170;const im=nx.createImageData(170,170);
+setInterval(()=>{const d=im.data;for(let i=0;i<d.length;i+=4){d[i]=d[i+1]=d[i+2]=Math.random()*255;d[i+3]=255}nx.putImageData(im,0,0)},70);
+const H={'content-type':'application/json','x-init':tg.initData||'dev'};
+const call=(p,b)=>fetch(p,{method:b?'POST':'GET',headers:H,body:b&&JSON.stringify(b)}).then(async r=>({s:r.status,d:await r.json().catch(()=>({}))}));
+call('/api/me').then(({s,d})=>{
+  if(s!==200){$('#ld').textContent='ДОСТУП ЗАПРЕЩЁН. ОТКРОЙ ПРИГЛАШЕНИЕ ЧЕРЕЗ БОТА.';return}
+  $('#ld').classList.add('hidden');d.done?pass(d):contract(d)}).catch(()=>$('#ld').textContent='НЕТ СВЯЗИ. ПОПРОБУЙ ЕЩЁ РАЗ.');
+
+let date=null;const boxes=[...document.querySelectorAll('.row input')];
+function contract(d){$('#who').textContent=d.nick;$('#contract').classList.remove('hidden')}
+function chk(){const ok=boxes.every(b=>b.checked)&&date;$('#sig').classList.toggle('open',!!ok)}
+boxes.forEach(b=>b.onchange=chk);
+document.querySelectorAll('.dt button').forEach(b=>b.onclick=()=>{date=b.dataset.d;document.querySelectorAll('.dt button').forEach(x=>x.classList.toggle('on',x===b));chk()});
+// подпись
+const cv=$('#cv'),c=cv.getContext('2d');let dr=0,has=0;
+function fit(){const r=cv.getBoundingClientRect(),k=devicePixelRatio||1;cv.width=r.width*k;cv.height=r.height*k;c.setTransform(k,0,0,k,0,0);c.lineWidth=2.6;c.lineCap=c.lineJoin='round';c.strokeStyle='#14246e'}
+fit();
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointerdown=e=>{dr=1;cv.setPointerCapture(e.pointerId);c.beginPath();c.moveTo(...pos(e));c.lineTo(pos(e)[0]+.1,pos(e)[1])};
+cv.onpointermove=e=>{if(!dr)return;c.lineTo(...pos(e));c.stroke();has=1;$('#go').classList.remove('hidden');$('#clr').classList.remove('hidden')};
+cv.onpointerup=cv.onpointercancel=()=>dr=0;
+$('#clr').onclick=()=>{c.clearRect(0,0,cv.width,cv.height);has=0;$('#go').classList.add('hidden');$('#clr').classList.add('hidden')};
+$('#go').onclick=async()=>{
+  if(!has)return;$('#go').disabled=true;
+  const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;const x=t.getContext('2d');x.fillStyle='#e9e0c8';x.fillRect(0,0,t.width,t.height);x.drawImage(cv,0,0);
+  const {s,d}=await call('/api/sub',{date,agree:true,sig:t.toDataURL('image/png')});
+  if(s!==200&&s!==409){$('#go').disabled=false;tg.showAlert?.('Не удалось отправить. Попробуй ещё раз.');return}
+  tg.HapticFeedback?.notificationOccurred?.('success');
+  $('#stamp').classList.add('go');
+  setTimeout(()=>{$('#paper').classList.add('out');setTimeout(()=>{$('#contract').classList.add('hidden');pass(d)},900)},1300)};
+// пропуск
+function pass(d){
+  $('#pass').classList.remove('hidden');
+  $('#nick').textContent=d.nick;$('#nick').style.fontSize=Math.max(20,Math.min(44,420/d.nick.length))+'px';
+  $('#nt').textContent='НОЧЬ '+d.date+' ДЕКАБРЯ';$('#pnum').textContent='№ '+String(d.n).padStart(3,'0');$('#pcode').textContent=d.code;
+  let s=0;for(const ch of d.code)s=s*31+ch.charCodeAt(0);const bars=$('#bars');
+  for(let i=0;i<36;i++){s=(s*1103515245+12345)&0x7fffffff;const e=document.createElement('i');e.style.width=1+s%4+'px';bars.append(e)}
+  $('#led').classList.toggle('ok',!!d.in);
+  const tick=()=>$('#clock').textContent=(d.in?'НА ОБЪЕКТЕ · ':'ДЕЙСТВИТЕЛЕН · ')+new Date().toLocaleTimeString('ru-RU');tick();setInterval(tick,1000);
+  const ib=$('#ib'),pn=$('#pn2');
+  if(d.info){ib.textContent='🔓 ДЕТАЛИ ВЕЧЕРИНКИ';pn.innerHTML='';
+    [['МЕСТО',d.info.place],['ВРЕМЯ',d.info.time],['ВХОД',d.info.price]].forEach(([k,v])=>{const l=document.createElement('div'),b=document.createElement('b');b.textContent=k+': ';l.append(b,v||'—');pn.append(l)})}
+  else pn.textContent='Данные засекречены. Мы пришлём сигнал, когда придёт время.';
+  ib.onclick=()=>pn.classList.toggle('hidden');
+  const card=$('#card');
+  addEventListener('pointermove',e=>{const x=e.clientX/innerWidth,y=e.clientY/innerHeight;
+    card.style.transform=`rotateY(${(x-.5)*26}deg) rotateX(${(.5-y)*26}deg)`;card.style.setProperty('--x',x*100+'%');card.style.setProperty('--y',y*100+'%')});
+}
+</script>
+</html>
