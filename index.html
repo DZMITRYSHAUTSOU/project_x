@@ -66,7 +66,7 @@ box-shadow:0 30px 60px #000d,0 0 0 1px #0008,inset 0 2px 1px #fffc,inset 0 -3px 
 <div id="contract" class="hidden"><div class="paper" id="paper">
  <div class="cls">СЕКРЕТНО</div>
  <h1>СОГЛАШЕНИЕ</h1>
- <div class="sub">о безудержном веселье и неразглашении · форма №16/23</div>
+ <div class="sub">о безудержном веселье и неразглашении · форма №16/23 · сборка 3</div>
  <p>Я, нижеподписавшийся <b id="who"></b>, находясь в здравом уме (временно) и твёрдой памяти (до рассвета), обязуюсь:</p>
  <label class="row"><input type="checkbox"><span class="bx"></span><div><b>1. ПИТЬ.</b> Много и красиво. Пустой бокал — нарушение. Сливаться с дистанции запрещено.</div></label>
  <label class="row"><input type="checkbox"><span class="bx"></span><div><b>2. ВТЯГИВАТЬСЯ.</b> Участвую во всех активностях ночи. Угол и кислое лицо не принимаются.</div></label>
@@ -101,7 +101,7 @@ tg.ready?.();tg.expand?.();tg.disableVerticalSwipes?.();tg.setHeaderColor?.('#05
 const nc=$('#n'),nx=nc.getContext('2d');nc.width=nc.height=170;const im=nx.createImageData(170,170);
 setInterval(()=>{const d=im.data;for(let i=0;i<d.length;i+=4){d[i]=d[i+1]=d[i+2]=Math.random()*255;d[i+3]=255}nx.putImageData(im,0,0)},70);
 const H={'content-type':'application/json','x-init':tg.initData||'dev'};
-const call=(p,b)=>fetch(p,{method:b?'POST':'GET',headers:H,body:b&&JSON.stringify(b)}).then(async r=>({s:r.status,d:await r.json().catch(()=>({}))}));
+const call=(p,b)=>fetch(p,{method:b?'POST':'GET',headers:H,body:b&&JSON.stringify(b)}).then(async r=>({s:r.status,d:await r.json().catch(()=>({}))})).catch(()=>({s:0,d:{}}));
 call('/api/me').then(({s,d})=>{
   if(s!==200){$('#ld').textContent='ДОСТУП ЗАПРЕЩЁН. ОТКРОЙ ПРИГЛАШЕНИЕ ЧЕРЕЗ БОТА.';return}
   $('#ld').classList.add('hidden');d.done?pass(d):contract(d)}).catch(()=>$('#ld').textContent='НЕТ СВЯЗИ. ПОПРОБУЙ ЕЩЁ РАЗ.');
@@ -113,10 +113,10 @@ boxes.forEach(b=>b.onchange=chk);
 document.querySelectorAll('.dt button').forEach(b=>b.onclick=()=>{date=b.dataset.d;document.querySelectorAll('.dt button').forEach(x=>x.classList.toggle('on',x===b));chk()});
 // подпись
 const cv=$('#cv'),c=cv.getContext('2d');let dr=0,has=0;
-function fit(){const r=cv.getBoundingClientRect(),k=devicePixelRatio||1;cv.width=r.width*k;cv.height=r.height*k;c.setTransform(k,0,0,k,0,0);c.lineWidth=2.6;c.lineCap=c.lineJoin='round';c.strokeStyle='#14246e'}
+function fit(){const k=devicePixelRatio||1;cv.width=cv.offsetWidth*k;cv.height=cv.offsetHeight*k;c.setTransform(k,0,0,k,0,0);c.lineWidth=2.6;c.lineCap=c.lineJoin='round';c.strokeStyle='#14246e'}
 fit();
-const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.onpointerdown=e=>{dr=1;cv.setPointerCapture(e.pointerId);c.beginPath();c.moveTo(...pos(e));c.lineTo(pos(e)[0]+.1,pos(e)[1])};
+const pos=e=>[e.offsetX,e.offsetY];
+cv.onpointerdown=e=>{if(!has&&Math.abs(cv.width-cv.offsetWidth*(devicePixelRatio||1))>2)fit();dr=1;cv.setPointerCapture(e.pointerId);c.beginPath();c.moveTo(...pos(e));c.lineTo(pos(e)[0]+.1,pos(e)[1])};
 cv.onpointermove=e=>{if(!dr)return;c.lineTo(...pos(e));c.stroke();has=1;$('#go').classList.remove('hidden');$('#clr').classList.remove('hidden')};
 cv.onpointerup=cv.onpointercancel=()=>dr=0;
 $('#clr').onclick=()=>{c.clearRect(0,0,cv.width,cv.height);has=0;$('#go').classList.add('hidden');$('#clr').classList.add('hidden')};
@@ -124,7 +124,7 @@ $('#go').onclick=async()=>{
   if(!has)return;if(!cv.width){fit();tg.showAlert?tg.showAlert('Подпись не записалась, распишись ещё раз.'):alert('Подпись не записалась, распишись ещё раз.');return}$('#go').disabled=true;
   const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;const x=t.getContext('2d');x.fillStyle='#e9e0c8';x.fillRect(0,0,t.width,t.height);x.drawImage(cv,0,0);
   const {s,d}=await call('/api/sub',{date,agree:true,sig:t.toDataURL('image/png')});
-  if(s!==200&&s!==409){$('#go').disabled=false;tg.showAlert?.('Не удалось отправить. Попробуй ещё раз.');return}
+  if(s!==200&&s!==409){$('#go').disabled=false;(tg.showAlert?tg.showAlert('Не удалось отправить (код '+s+'). Попробуй ещё раз.'):alert('Ошибка '+s));return}
   tg.HapticFeedback?.notificationOccurred?.('success');
   $('#stamp').classList.add('go');
   setTimeout(()=>{$('#paper').classList.add('out');setTimeout(()=>{$('#contract').classList.add('hidden');pass(d)},900)},1300)};
