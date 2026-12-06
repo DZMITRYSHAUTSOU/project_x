@@ -107,7 +107,7 @@ call('/api/me').then(({s,d})=>{
   $('#ld').classList.add('hidden');d.done?pass(d):contract(d)}).catch(()=>$('#ld').textContent='НЕТ СВЯЗИ. ПОПРОБУЙ ЕЩЁ РАЗ.');
 
 let date=null;const boxes=[...document.querySelectorAll('.row input')];
-function contract(d){$('#who').textContent=d.nick;$('#contract').classList.remove('hidden')}
+function contract(d){$('#who').textContent=d.nick;$('#contract').classList.remove('hidden');fit()}
 function chk(){const ok=boxes.every(b=>b.checked)&&date;$('#sig').classList.toggle('open',!!ok)}
 boxes.forEach(b=>b.onchange=chk);
 document.querySelectorAll('.dt button').forEach(b=>b.onclick=()=>{date=b.dataset.d;document.querySelectorAll('.dt button').forEach(x=>x.classList.toggle('on',x===b));chk()});
@@ -121,7 +121,7 @@ cv.onpointermove=e=>{if(!dr)return;c.lineTo(...pos(e));c.stroke();has=1;$('#go')
 cv.onpointerup=cv.onpointercancel=()=>dr=0;
 $('#clr').onclick=()=>{c.clearRect(0,0,cv.width,cv.height);has=0;$('#go').classList.add('hidden');$('#clr').classList.add('hidden')};
 $('#go').onclick=async()=>{
-  if(!has)return;$('#go').disabled=true;
+  if(!has)return;if(!cv.width){fit();tg.showAlert?tg.showAlert('Подпись не записалась, распишись ещё раз.'):alert('Подпись не записалась, распишись ещё раз.');return}$('#go').disabled=true;
   const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;const x=t.getContext('2d');x.fillStyle='#e9e0c8';x.fillRect(0,0,t.width,t.height);x.drawImage(cv,0,0);
   const {s,d}=await call('/api/sub',{date,agree:true,sig:t.toDataURL('image/png')});
   if(s!==200&&s!==409){$('#go').disabled=false;tg.showAlert?.('Не удалось отправить. Попробуй ещё раз.');return}
