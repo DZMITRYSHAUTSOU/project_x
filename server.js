@@ -3,6 +3,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),crypto=require(
 const T=process.env.BOT_TOKEN,APP=process.env.APP_URL,DEV=process.env.DEV_MODE==='1',
 ADMINS=(process.env.ADMIN_IDS||'').split(',').map(s=>s.trim()).filter(Boolean),
 DIR=process.env.DATA_DIR||'./data',PORT=process.env.PORT||3000,TZ=process.env.TZ_NAME||'Europe/Moscow';
+process.on('unhandledRejection',e=>console.error('ERR',e));
 fs.mkdirSync(DIR,{recursive:true});
 const F=path.join(DIR,'db.json');
 let db={guests:{},info:{open:false,place:'',time:'',price:''},n:0};
